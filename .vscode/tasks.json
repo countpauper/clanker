@@ -30,9 +30,21 @@
       "problemMatcher": ["$gcc"]
     },
     {
+      "label": "colcon: build pp_srvcli",
+      "type": "shell",
+      "command": "bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build --packages-up-to pp_srvcli --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Debug'",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": false,
+        "clear": false
+      },
+      "problemMatcher": ["$gcc"]
+    },    
+    {
       "label": "colcon: build py_pubsub",
       "type": "shell",
-      "command": "bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build --packages-up-to py_pubsub --cmake-args -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_BUILD_TYPE=Debug'",
+      "command": "bash -lc 'source /opt/ros/jazzy/setup.bash && colcon build --packages-up-to py_pubsub",
       "presentation": {
         "echo": true,
         "reveal": "always",

@@ -72,6 +72,29 @@
       "console": "integratedTerminal",
       "consoleName": "Listener (Py)",
       "preLaunchTask": "colcon: build py_pubsub"
-    }
+    },
+    {
+      "name": "Pathplan Server",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/install/pp_srvcli/lib/pp_srvcli/server",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        { "name": "ROS_DOMAIN_ID", "value": "0" }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ],
+      "preLaunchTask": "colcon: build pp_srvcli"
+    },    
+    
   ]
 }
