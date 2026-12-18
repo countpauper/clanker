@@ -12,9 +12,11 @@ find_package(std_msgs REQUIRED)
 
 add_executable(talker src/publisher_lambda_function.cpp)
 ament_target_dependencies(talker rclcpp std_msgs)
+target_compile_features(talker PRIVATE cxx_std_23)
 
 add_executable(listener src/subscriber_lambda_function.cpp)
 ament_target_dependencies(listener rclcpp std_msgs)
+target_compile_features(listener PRIVATE cxx_std_23)
 
 install(TARGETS
   talker
