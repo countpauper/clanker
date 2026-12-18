@@ -21,6 +21,27 @@
           "ignoreFailures": true
         }
       ]
+    },
+    {
+      "name": "Debug listener",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/install/cpp_pubsub/lib/cpp_pubsub/listener",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [
+        { "name": "ROS_DOMAIN_ID", "value": "0" }
+      ],
+      "externalConsole": false,
+      "MIMode": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
     }
   ]
 }
