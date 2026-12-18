@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Debug talker",
+      "name": "Talker (C++)",
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/install/cpp_pubsub/lib/cpp_pubsub/talker",
@@ -20,10 +20,11 @@
           "text": "-enable-pretty-printing",
           "ignoreFailures": true
         }
-      ]
+      ],
+      "preLaunchTask": "colcon: build cpp_pubsub"
     },
     {
-      "name": "Debug listener",
+      "name": "Listener (C++)",
       "type": "cppdbg",
       "request": "launch",
       "program": "${workspaceFolder}/install/cpp_pubsub/lib/cpp_pubsub/listener",
@@ -41,7 +42,36 @@
           "text": "-enable-pretty-printing",
           "ignoreFailures": true
         }
-      ]
+      ],
+      "preLaunchTask": "colcon: build cpp_pubsub"
+    },
+    {
+      "name": "Talker (Py)",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/ros-python.sh",
+      "program": "${workspaceFolder}/src/py_pubsub/py_pubsub/publisher_member_function.py",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ROS_DOMAIN_ID": "0"
+      },
+      "console": "integratedTerminal",
+      "consoleName": "Talker (Py)",
+      "preLaunchTask": "colcon: build py_pubsub"
+    },
+    {
+      "name": "Listener (Py)",
+      "type": "debugpy",
+      "request": "launch",
+      "python": "${workspaceFolder}/ros-python.sh",
+      "program": "${workspaceFolder}/src/py_pubsub/py_pubsub/subscriber_member_function.py",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ROS_DOMAIN_ID": "0"
+      },
+      "console": "integratedTerminal",
+      "consoleName": "Listener (Py)",
+      "preLaunchTask": "colcon: build py_pubsub"
     }
   ]
 }
